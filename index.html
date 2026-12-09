@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading Nook</title>
+  <meta name="description" content="A cosy little book organizer: track what you're reading, line up what's next, keep a wishlist and favourite quotes, and share honest takes (no star ratings) with friends.">
+  <meta name="theme-color" content="#f6efe6">
+  <meta property="og:title" content="Reading Nook ❦">
+  <meta property="og:description" content="A cosy book organizer with honest takes instead of star ratings. Free, private, no sign-up.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23a8c3a0'/%3E%3Cstop offset='1' stop-color='%23f2a488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 46c-6-4-12-4-19-2V18c7-2 13-2 19 2 6-4 12-4 19-2v26c-7-2-13-2-19 2z' fill='%23fffaf3'/%3E%3Cpath d='M32 20v26' stroke='%23e0cfc0' stroke-width='2'/%3E%3Cpath d='M41 16h5v14l-2.5-2-2.5 2z' fill='%23eea3b5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="ambient" aria-hidden="true"></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">❦</span>
+        <div>
+          <div class="brand-name">reading nook</div>
+          <div class="brand-sub">books &amp; honest takes</div>
+        </div>
+      </div>
+
+      <button class="reader-pill" data-action="readers" id="readerPill" title="Switch reader"></button>
+
+      <nav class="nav" id="nav">
+        <button data-action="view" data-view="home"><span class="nav-ico">☕︎</span>the nook</button>
+        <button data-action="view" data-view="reading"><span class="nav-ico">❧</span>reading now<span class="count" data-count="reading"></span></button>
+        <button data-action="view" data-view="next"><span class="nav-ico">☰</span>up next<span class="count" data-count="next"></span></button>
+        <button data-action="view" data-view="finished"><span class="nav-ico">✓</span>finished<span class="count" data-count="finished"></span></button>
+        <button data-action="view" data-view="wish"><span class="nav-ico">♡</span>wishlist<span class="count" data-count="wish"></span></button>
+        <button data-action="view" data-view="recs"><span class="nav-ico">✿</span>recommended<span class="count" data-count="recs"></span></button>
+        <button data-action="view" data-view="collections"><span class="nav-ico">❖</span>series &amp; tags</button>
+        <button data-action="view" data-view="quotes"><span class="nav-ico">❝</span>quotes<span class="count" data-count="quotes"></span></button>
+        <button data-action="view" data-view="reviews"><span class="nav-ico">✎</span>honest takes</button>
+      </nav>
+
+      <div class="deck" id="deck"></div>
+
+      <div class="side-footer">
+        <div class="seg" role="group" aria-label="Theme">
+          <button data-action="theme" data-theme-set="day" title="Day">☀︎</button>
+          <button data-action="theme" data-theme-set="auto" title="Match system">◐</button>
+          <button data-action="theme" data-theme-set="night" title="Night">☾</button>
+        </div>
+        <button class="link-btn" data-action="themes" id="themeBtn">themes ✿</button>
+        <button class="link-btn" data-action="ambient" id="ambientBtn">ambience: on</button>
+        <a class="link-btn" id="macLink" href="https://github.com/developedbyb/reading-nook/releases/latest" target="_blank" rel="noopener" hidden>get the Mac app ↗</a>
+        <div class="side-row">
+          <button class="link-btn" data-action="export">export</button>
+          <span class="muted">·</span>
+          <button class="link-btn" data-action="import">import</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">the nook</h1>
+          <p id="viewSub" class="muted"></p>
+        </div>
+        <div class="tools">
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="search books  /" autocomplete="off">
+          </label>
+          <button class="btn" data-action="paste-share" title="Add a book someone shared with you">✉ paste share code</button>
+          <button class="btn primary" data-action="new"><span>＋</span> add a book</button>
+        </div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
